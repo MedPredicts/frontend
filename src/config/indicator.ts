@@ -6,7 +6,7 @@ export function isDemoResponse(value: { demo?: boolean; modelVersion?: string } 
 }
 
 export function isKnownSbpModel(model: ModelInfo | undefined): boolean {
-  return model?.modelVersion === 'MedPredict-SBP-mlp-v2'
+  return model?.modelVersion === 'MedPredict-SBP-mlp-v3'
     && model.predictionType === 'estimated_current_measurement' && model.demo === false;
 }
 

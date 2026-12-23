@@ -17,7 +17,7 @@ export const en: Copy = {
   estimateResult: 'Experimental trained-model estimate',
   estimateExplanation: 'The model estimates current systolic blood pressure. This is not an actual measurement of your blood pressure or a forecast of future values.',
   estimateDisclaimer: 'This research model is not a certified medical device. It is not intended for diagnosis or treatment, does not replace blood-pressure measurement with a monitor, and must not be used to change medications. Performance on NHANES does not establish applicability to Kazakhstan’s population.',
-  sbpV2Quality: 'Average error of this model on the internal test (n=497): weighted MAE 11.2 mmHg. This is not an interval for your result. When measured SBP was 150 mmHg or higher, the model underestimated all 42 test cases.',
+  sbpQuality: 'Average error of this model on NHANES 2021–2023 test data (n = 2,827): weighted MAE 10.9 mmHg. This is not an interval for your result. For all 189 participants with measured SBP of 150 mmHg or higher, the model gave a value that was too low, by 31.8 mmHg on average.',
   estimateAbout: 'MedPredict is a graduation research prototype. Trained on open NHANES data, the model estimates current systolic blood pressure using age, sex, BMI, total cholesterol, and fasting plasma glucose. It does not forecast future changes in blood pressure.',
   unconfigured: 'Mode not configured',
   hero: ['Predicting medical', 'measurements'],
@@ -142,15 +142,15 @@ export const en: Copy = {
     "consent": "I agree to save this prediction in history",
     "model": "About the model",
     "modelIntro": "Model parameters require confirmation from the team. No numerical metrics have been invented.",
-    "sbpV2Rows": [
+    "sbpRows": [
       ["Target measurement", "Experimental estimate of current systolic blood pressure, not a monitor measurement or a future forecast."],
-      ["Dataset", "CDC NHANES 2017–March 2020; 3,318 participants. Train / validation / test: 2,324 / 497 / 497."],
-      ["Studied population", "US participants aged 18–79 with complete data and positive fasting weights. Applicability to Kazakhstan’s population has not been established."],
-      ["Model version", "MedPredict-SBP-mlp-v2"],
-      ["Evaluation method", "PyTorch MLP 5 → 32 → 16 → 1. Five features: age, sex, BMI, total cholesterol, and fasting plasma glucose; both laboratory inputs in mmol/L. Preprocessing fitted on train only; selection used validation."],
-      ["Metrics", "Internal test, n=497: weighted MAE 11.225 mmHg for MLP and 11.268 for Ridge. A robust MLP advantage has not been established; average error is not an interval for an individual result."],
+      ["Dataset", "CDC NHANES. Development: 2017 to March 2020, n = 3,504. Test: August 2021 to August 2023, n = 2,827."],
+      ["Studied population", "US adults aged 18 and older with complete data and a fasting blood sample. Applicability to Kazakhstan’s population has not been established."],
+      ["Model version", "MedPredict-SBP-mlp-v3"],
+      ["Evaluation method", "PyTorch MLP 5 → 32 → 16 → 1. Five features: age, sex, BMI, total cholesterol, and fasting plasma glucose; both laboratory inputs in mmol/L. Settings were chosen by 5-fold cross-validation before the test data were opened."],
+      ["Metrics", "Test, n = 2,827: weighted MAE 10.906 mmHg for MLP and 10.917 for Ridge. No advantage of the MLP is shown; average error is not an interval for an individual result."],
       ["Ranges and categories", "API bounds describe training support, not clinical reference ranges. No diagnoses or risk categories are defined."],
-      ["Limitations", "At measured SBP ≥150 mmHg, all 42 of 42 test estimates were too low; weighted MAE was 41.366 mmHg. No clinical validation. The model is not intended for diagnosis, treatment, or changing medications."]
+      ["Limitations", "All 189 test estimates at measured SBP ≥150 mmHg were too low, by 31.8 mmHg on average. The model must not be used to rule out high blood pressure. No clinical validation. The model is not intended for diagnosis, treatment, or changing medications."]
     ],
     "modelRows": [
       [

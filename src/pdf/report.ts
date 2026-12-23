@@ -149,7 +149,7 @@ export function createReportPdf(report: Report, assets: ReportAssets, date: Date
   paragraph(`${formatPrediction(result.predictedValue, model.decimalPlaces, language)} ${demo ? model.unit : result.unit}`, 22, true);
   if (result.modelVersion) paragraph(`${example ? copy.demoVersion : copy.modelVersion}: ${result.modelVersion}`, 9);
   y += 4;
-  if (!example && isKnownSbpResult(model, result)) paragraph(copy.sbpV2Quality);
+  if (!example && isKnownSbpResult(model, result)) paragraph(copy.sbpQuality);
   paragraph(estimated ? copy.estimateDisclaimer : `${copy.disclaimer}.`, 10);
   if (!demo && result.disclaimer && result.disclaimer !== copy.disclaimer && result.disclaimer !== copy.estimateDisclaimer) paragraph(result.disclaimer, 9);
   for (let page = 1; page <= doc.getNumberOfPages(); page++) {

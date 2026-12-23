@@ -42,6 +42,8 @@ test('trained Spring Boot inference → current estimate → localized limitatio
   await expect(page.locator('.prediction-unit')).toHaveText(result.unit);
   await expect(page.locator('.result-tag')).toHaveText(copies.ru.estimateResult);
   await expect(page.locator('.demo-explanation')).toHaveText(copies.ru.estimateExplanation);
+  // Fails when the server gets a new model version and the interface still describes the old one.
+  await expect(page.locator('.result-quality')).toHaveText(copies.ru.sbpQuality);
   if (result.disclaimer) await expect(page.locator('.server-disclaimer')).toHaveText(result.disclaimer);
   await expect(page.getByRole('heading', { name: model.indicatorName, exact: true })).toBeFocused();
   await page.locator('.language-picker summary').click();

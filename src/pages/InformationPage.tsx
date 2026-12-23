@@ -4,7 +4,7 @@ import { isKnownSbpModel } from '../config/indicator';
 
 export function InformationPage({ route, copy, model }: { route: string; copy: Copy; model?: ModelInfo }) {
   const knownModel = isKnownSbpModel(model);
-  const rows = knownModel ? copy.pages.sbpV2Rows : copy.pages.modelRows;
+  const rows = knownModel ? copy.pages.sbpRows : copy.pages.modelRows;
   const pages: Record<string, { title: string; body: string }> = {
     '/limitations': { title: copy.pages.limitations, body: knownModel ? `${copy.estimateAbout} ${copy.estimateDisclaimer}` : `${copy.aboutText} ${copy.disclaimer}.` },
     '/privacy': { title: copy.pages.privacy, body: copy.pages.privacyText },

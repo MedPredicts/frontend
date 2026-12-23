@@ -5,11 +5,11 @@ import { expectNoOverflow, fillExample, mockModel } from './helpers';
 
 test.beforeEach(async ({ page }) => mockModel(page));
 
-test('known v2 model details are localized and never attributed to demo or an unknown version', async ({ page }, testInfo) => {
+test('known v3 model details are localized and never attributed to demo or an unknown version', async ({ page }, testInfo) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => { if (['error', 'warning'].includes(message.type())) errors.push(message.text()); });
-  let metadata = { ...demoModelInfo, modelVersion: 'MedPredict-SBP-mlp-v2',
+  let metadata = { ...demoModelInfo, modelVersion: 'MedPredict-SBP-mlp-v3',
     predictionType: 'estimated_current_measurement', demo: false };
   await page.route('**/api/v1/model/info', (route) => route.fulfill({ json: metadata }));
   await page.goto('/#/model');
@@ -22,7 +22,7 @@ test('known v2 model details are localized and never attributed to demo or an un
       await page.getByRole('button', { name: language === 'kk' ? 'Қазақша' : 'English', exact: true }).click();
     }
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(copies[language].pages.model);
-    await expect(page.locator('.model-details dd')).toHaveText(copies[language].pages.sbpV2Rows.map((row) => row[1]!));
+    await expect(page.locator('.model-details dd')).toHaveText(copies[language].pages.sbpRows.map((row) => row[1]!));
     await expectNoOverflow(page);
     await page.screenshot({ path: testInfo.outputPath(`medpredict-model-details-${testInfo.project.name}-${language}.png`), fullPage: true });
   }
@@ -279,24 +279,24 @@ test('explicit demo marker labels a server example independently of its version'
   await expect(page.getByText(copies.ru.estimateExplanation, { exact: true })).toHaveCount(0);
 });
 
-test('v2 result shows its measured error and high-pressure limitation in every language, other versions do not', async ({ page }) => {
-  const v2 = { ...demoModelInfo, demo: false, predictionType: 'estimated_current_measurement',
-    modelVersion: 'MedPredict-SBP-mlp-v2' };
-  let responseVersion = v2.modelVersion;
-  await page.route('**/api/v1/model/info', (route) => route.fulfill({ json: v2 }));
-  await page.route('**/api/v1/predictions', (route) => route.fulfill({ json: { predictedValue: 126.7, unit: v2.unit,
-    demo: false, predictionType: v2.predictionType, modelVersion: responseVersion } }));
+test('v3 result shows its measured error and high-pressure limitation in every language, other versions do not', async ({ page }) => {
+  const v3 = { ...demoModelInfo, demo: false, predictionType: 'estimated_current_measurement',
+    modelVersion: 'MedPredict-SBP-mlp-v3' };
+  let responseVersion = v3.modelVersion;
+  await page.route('**/api/v1/model/info', (route) => route.fulfill({ json: v3 }));
+  await page.route('**/api/v1/predictions', (route) => route.fulfill({ json: { predictedValue: 126.7, unit: v3.unit,
+    demo: false, predictionType: v3.predictionType, modelVersion: responseVersion } }));
   await page.goto('/#/predict');
   await fillExample(page);
   await page.getByRole('button', { name: copies.ru.submit, exact: true }).click();
-  await expect(page.locator('.result-quality')).toHaveText(copies.ru.sbpV2Quality);
+  await expect(page.locator('.result-quality')).toHaveText(copies.ru.sbpQuality);
   for (const [language, name] of [['kk', 'Қазақша'], ['en', 'English']] as const) {
     await page.locator('.language-picker summary').click();
     await page.getByRole('button', { name, exact: true }).click();
-    await expect(page.locator('.result-quality')).toHaveText(copies[language].sbpV2Quality);
+    await expect(page.locator('.result-quality')).toHaveText(copies[language].sbpQuality);
     await expectNoOverflow(page);
   }
-  responseVersion = 'MedPredict-SBP-mlp-v3';
+  responseVersion = 'MedPredict-SBP-mlp-v2';
   await page.locator('#field-age').fill('53');
   await page.getByRole('button', { name: copies.en.submit, exact: true }).click();
   await expect(page.locator('.prediction-value')).toBeVisible();
