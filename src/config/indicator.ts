@@ -1,4 +1,4 @@
-import type { ModelInfo } from '../types';
+import type { ModelInfo, Prediction } from '../types';
 import type { Copy } from '../i18n/ru';
 
 export function isDemoResponse(value: { demo?: boolean; modelVersion?: string } | undefined): boolean {
@@ -8,6 +8,11 @@ export function isDemoResponse(value: { demo?: boolean; modelVersion?: string } 
 export function isKnownSbpModel(model: ModelInfo | undefined): boolean {
   return model?.modelVersion === 'MedPredict-SBP-mlp-v2'
     && model.predictionType === 'estimated_current_measurement' && model.demo === false;
+}
+
+// The error figures belong to one exact model version, so the response must name that version too.
+export function isKnownSbpResult(model: ModelInfo | undefined, result: Prediction): boolean {
+  return isKnownSbpModel(model) && result.modelVersion === model?.modelVersion && result.demo !== true;
 }
 
 // Preliminary example from the report; no medical ranges have been approved.

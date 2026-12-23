@@ -17,6 +17,7 @@ export const en: Copy = {
   estimateResult: 'Experimental trained-model estimate',
   estimateExplanation: 'The model estimates current systolic blood pressure. This is not an actual measurement of your blood pressure or a forecast of future values.',
   estimateDisclaimer: 'This research model is not a certified medical device. It is not intended for diagnosis or treatment, does not replace blood-pressure measurement with a monitor, and must not be used to change medications. Performance on NHANES does not establish applicability to Kazakhstan’s population.',
+  sbpV2Quality: 'Average error of this model on the internal test (n=497): weighted MAE 11.2 mmHg. This is not an interval for your result. When measured SBP was 150 mmHg or higher, the model underestimated all 42 test cases.',
   estimateAbout: 'MedPredict is a graduation research prototype. Trained on open NHANES data, the model estimates current systolic blood pressure using age, sex, BMI, total cholesterol, and fasting plasma glucose. It does not forecast future changes in blood pressure.',
   unconfigured: 'Mode not configured',
   hero: ['Predicting medical', 'measurements'],

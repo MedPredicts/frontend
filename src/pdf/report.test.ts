@@ -65,6 +65,20 @@ describe('PDF report', () => {
     expect(text).toContain(`${copy.modelVersion}: MedPredict-SBP-v1`);
     expect(pdf.output()).toMatch(/^%PDF-/);
   });
+  it.each(['ru', 'kk', 'en'] as const)('prints the measured model error only for the exact v2 result in the %s PDF', (language) => {
+    const paragraphs = vi.spyOn(jsPDF.API as unknown as Pick<jsPDF, 'splitTextToSize'>, 'splitTextToSize');
+    const copy = copies[language];
+    const known = { ...localizedDemoModel(copy), demo: false, modelVersion: 'MedPredict-SBP-mlp-v2',
+      predictionType: 'estimated_current_measurement' as const };
+    const print = (modelVersion: string) => {
+      paragraphs.mockClear();
+      createReportPdf({ ...report, model: known, language, demo: false,
+        result: { predictedValue: 126.7, unit: known.unit, demo: false, modelVersion } }, assets, date);
+      return paragraphs.mock.calls.map(([value]) => value);
+    };
+    expect(print('MedPredict-SBP-mlp-v2')).toContain(copy.sbpV2Quality);
+    expect(print('MedPredict-SBP-mlp-v3')).not.toContain(copy.sbpV2Quality);
+  });
   it('labels explicit server demo with a new version and does not describe it as trained inference', () => {
     const paragraphs = vi.spyOn(jsPDF.API as unknown as Pick<jsPDF, 'splitTextToSize'>, 'splitTextToSize');
     createReportPdf({ ...report, demo: false, model: { ...model, demo: false, modelVersion: 'server-demo-v2' },

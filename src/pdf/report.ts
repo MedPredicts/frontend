@@ -3,7 +3,7 @@ import { jsPDF } from 'jspdf';
 import { copies, type Language } from '../i18n';
 import type { ModelInfo, Prediction, PredictionInput } from '../types';
 import { formatPrediction } from '../validation';
-import { isDemoResponse } from '../config/indicator';
+import { isDemoResponse, isKnownSbpResult } from '../config/indicator';
 
 const reportColors = Object.fromEntries([...tokenCss.matchAll(/--([a-z-]+):\s*(#[a-f0-9]+)/gi)]
   .map((match) => [match[1], match[2]]));
@@ -149,6 +149,7 @@ export function createReportPdf(report: Report, assets: ReportAssets, date: Date
   paragraph(`${formatPrediction(result.predictedValue, model.decimalPlaces, language)} ${demo ? model.unit : result.unit}`, 22, true);
   if (result.modelVersion) paragraph(`${example ? copy.demoVersion : copy.modelVersion}: ${result.modelVersion}`, 9);
   y += 4;
+  if (!example && isKnownSbpResult(model, result)) paragraph(copy.sbpV2Quality);
   paragraph(estimated ? copy.estimateDisclaimer : `${copy.disclaimer}.`, 10);
   if (!demo && result.disclaimer && result.disclaimer !== copy.disclaimer && result.disclaimer !== copy.estimateDisclaimer) paragraph(result.disclaimer, 9);
   for (let page = 1; page <= doc.getNumberOfPages(); page++) {
