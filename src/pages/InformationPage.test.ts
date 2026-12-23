@@ -6,14 +6,14 @@ import { demoModelInfo } from '../config/indicator';
 import type { ModelInfo } from '../types';
 import { InformationPage } from './InformationPage';
 
-const model: ModelInfo = { ...demoModelInfo, modelVersion: 'MedPredict-SBP-mlp-v2',
+const model: ModelInfo = { ...demoModelInfo, modelVersion: 'MedPredict-SBP-mlp-v3',
   predictionType: 'estimated_current_measurement', demo: false };
 
 describe('model information', () => {
-  it.each(['ru', 'kk', 'en'] as const)('shows researched v2 facts only for the exact non-demo model in %s', (language) => {
+  it.each(['ru', 'kk', 'en'] as const)('shows measured v3 facts only for the exact non-demo model in %s', (language) => {
     const copy = copies[language];
     const html = renderToStaticMarkup(createElement(InformationPage, { route: '/model', copy, model }));
-    for (const [label, value] of copy.pages.sbpV2Rows) {
+    for (const [label, value] of copy.pages.sbpRows) {
       expect(html).toContain(label);
       expect(html).toContain(value);
     }

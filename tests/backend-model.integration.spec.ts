@@ -42,6 +42,8 @@ test('trained Spring Boot inference → current estimate → localized limitatio
   await expect(page.locator('.prediction-unit')).toHaveText(result.unit);
   await expect(page.locator('.result-tag')).toHaveText(copies.ru.estimateResult);
   await expect(page.locator('.demo-explanation')).toHaveText(copies.ru.estimateExplanation);
+  // Fails when the server gets a new model version and the interface still describes the old one.
+  await expect(page.locator('.result-quality')).toHaveText(copies.ru.sbpQuality);
   if (result.disclaimer) await expect(page.locator('.server-disclaimer')).toHaveText(result.disclaimer);
   await expect(page.getByRole('heading', { name: model.indicatorName, exact: true })).toBeFocused();
   await page.locator('.language-picker summary').click();
@@ -58,7 +60,7 @@ test('trained Spring Boot inference → current estimate → localized limitatio
   expect(errors).toEqual([]);
   expect(await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length }))).toEqual({ local: 0, session: 0 });
   await page.locator('.result-panel').scrollIntoViewIfNeeded();
-  await page.screenshot({ path: `/private/tmp/medpredict-real-model-${testInfo.project.name}.png` });
+  await page.screenshot({ path: testInfo.outputPath(`medpredict-real-model-${testInfo.project.name}.png`) });
   await page.locator('#field-age').fill('53');
   await expect(page.getByRole('button', { name: copies.kk.downloadPdf, exact: true })).toHaveCount(0);
 });

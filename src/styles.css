@@ -140,6 +140,7 @@ h3 { font-size: 18px; line-height: 1.4; }
 .prediction-unit { font-size: 16px; color: var(--text-muted); }
 .model-version { font-size: 12px; color: var(--text-muted); overflow-wrap: anywhere; }
 .demo-explanation { font-size: 14px; line-height: 1.5; color: var(--text-muted); margin-top: 20px; }
+.result-quality { font-size: 14px; line-height: 1.5; color: var(--text); margin-top: 12px; }
 .result-disclaimer { display: flex; gap: 10px; padding: 18px 0; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
 .server-disclaimer { display: block; margin-top: 8px; }
 .error-help { font-size: 14px !important; margin-top: 14px; }

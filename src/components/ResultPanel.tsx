@@ -6,7 +6,7 @@ import { translateMessage, type Language } from '../i18n';
 import { formatPrediction } from '../validation';
 import { Icon } from './Icon';
 import type { Report } from '../pdf/report';
-import { isDemoResponse } from '../config/indicator';
+import { isDemoResponse, isKnownSbpResult } from '../config/indicator';
 import { UnavailableNotice } from './UnavailableNotice';
 
 function PdfDownload({ report, copy }: { report: Report; copy: Copy }) {
@@ -82,6 +82,7 @@ export function ResultPanel({ state, copy, language, model, demo, onEdit, onCanc
         {state.result.modelVersion && <p className="model-version">{example ? copy.demoVersion : copy.modelVersion}: {state.result.modelVersion}</p>}
         {example && <p className="demo-explanation">{copy.demoExplanation}</p>}
         {estimated && <p className="demo-explanation">{copy.estimateExplanation}</p>}
+        {!example && isKnownSbpResult(model, state.result) && <p className="result-quality">{copy.sbpQuality}</p>}
         <div className="result-disclaimer"><Icon name="info" /><p>{estimated ? copy.estimateDisclaimer : `${copy.disclaimer}.`}
           {!demo && state.result.disclaimer && state.result.disclaimer !== copy.disclaimer && state.result.disclaimer !== copy.estimateDisclaimer && <span className="server-disclaimer">{state.result.disclaimer}</span>}
         </p></div>
