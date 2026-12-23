@@ -24,7 +24,7 @@ test('known v2 model details are localized and never attributed to demo or an un
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(copies[language].pages.model);
     await expect(page.locator('.model-details dd')).toHaveText(copies[language].pages.sbpV2Rows.map((row) => row[1]!));
     await expectNoOverflow(page);
-    await page.screenshot({ path: `/private/tmp/medpredict-model-details-${testInfo.project.name}-${language}.png`, fullPage: true });
+    await page.screenshot({ path: testInfo.outputPath(`medpredict-model-details-${testInfo.project.name}-${language}.png`), fullPage: true });
   }
   metadata = { ...metadata, demo: true };
   await page.reload();
@@ -257,7 +257,7 @@ test('trained current estimate keeps localized safety, server units, accessible 
   expect(errors).toEqual([]);
   expect(await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length }))).toEqual({ local: 0, session: 0 });
   await page.locator('.result-panel').scrollIntoViewIfNeeded();
-  await page.screenshot({ path: `/private/tmp/medpredict-trained-${testInfo.project.name}.png` });
+  await page.screenshot({ path: testInfo.outputPath(`medpredict-trained-${testInfo.project.name}.png`) });
   await page.getByLabel('Возраст').fill('53');
   await expect(page.getByRole('button', { name: copies.en.downloadPdf, exact: true })).toHaveCount(0);
 });

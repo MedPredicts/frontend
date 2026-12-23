@@ -58,7 +58,7 @@ test('trained Spring Boot inference → current estimate → localized limitatio
   expect(errors).toEqual([]);
   expect(await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length }))).toEqual({ local: 0, session: 0 });
   await page.locator('.result-panel').scrollIntoViewIfNeeded();
-  await page.screenshot({ path: `/private/tmp/medpredict-real-model-${testInfo.project.name}.png` });
+  await page.screenshot({ path: testInfo.outputPath(`medpredict-real-model-${testInfo.project.name}.png`) });
   await page.locator('#field-age').fill('53');
   await expect(page.getByRole('button', { name: copies.kk.downloadPdf, exact: true })).toHaveCount(0);
 });
